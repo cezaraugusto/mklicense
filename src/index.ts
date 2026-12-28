@@ -29,10 +29,12 @@ export function customizeLicense (
 
   return body
     .replace('[year]', year)
+    .replace('[yyyy]', year)
     .replace('{yyyy}', year)
     .replace('{year}', year)
     .replace('<year>', year)
     .replace('[fullname]', author)
+    .replace('[name of copyright owner]', author)
     .replace('{name of copyright owner}', author)
     .replace('{name of author}', author)
     .replace('<name of author>', author)
