@@ -20,11 +20,11 @@ describe('customizeLicense', () => {
     expect(out).toBe('Copyright (c) 2026 Cezar Augusto')
   })
 
-  it('fills Apache placeholders', () => {
-    const out = customizeLicense(
-      'Copyright {yyyy} {name of copyright owner}',
-      answers
-    )
+  it.each([
+    'Copyright {yyyy} {name of copyright owner}',
+    'Copyright [yyyy] [name of copyright owner]'
+  ])('fills Apache placeholders in %s', (body) => {
+    const out = customizeLicense(body, {...answers, licenseList: 'apache-2.0'})
 
     expect(out).toBe('Copyright 2026 Cezar Augusto')
   })
